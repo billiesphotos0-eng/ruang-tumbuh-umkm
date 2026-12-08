@@ -6,11 +6,10 @@
 <title>Ruang Tumbuh UMKM – Penilaian Kesehatan Usaha</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><script src="config.js" defer></script><script src="app.js" defer></script></head>
-<body><main><div id="landing-page" class="active">
-  <nav class="landing-nav">
-    <a class="landing-brand" href="#landing-page">Ruang Tumbuh UMKM</a>
+<body><nav class="landing-nav">
+    <a class="landing-brand" href="#beranda">Ruang Tumbuh UMKM</a>
     <div class="landing-nav-links">
-      <a class="landing-nav-link" href="#landing-page">Beranda</a>
+      <a class="landing-nav-link" href="#beranda">Beranda</a>
       <a class="landing-nav-link" href="#fitur">Fitur</a>
       <a class="landing-nav-link" href="#panduan">Panduan skor</a>
       </div>
@@ -20,10 +19,11 @@
     </div>
   </nav>
 
+  <main id="ruang-tumbuh"><div id="landing-page" class="active" data-view="">
   <!-- Hero -->
   <section class="landing-hero">
     <div class="hero-content">
-      <h1 class="hero-title">Bangun Ekosistem UMKM<br>yang <span>Sehat &amp; Terukur</span></h1>
+      <h1 class="hero-title" tabindex="-1">Bangun Ekosistem UMKM<br>yang <span>Sehat &amp; Terukur</span></h1>
       <p class="hero-desc">Daftarkan usaha, ukur enam faktor kesehatan organisasi, dan lihat prioritas tindak lanjut dalam satu alur.</p>
       <div class="hero-btns">
         <a class="btn-hero-primary" href="#registrasi">Mulai sekarang →</a>
@@ -80,10 +80,10 @@
   <!-- CTA -->
   </div>
 
-<div id="auth-page" class="auth-wrapper active">
+<div id="auth-page" class="auth-wrapper active" data-view="" aria-labelledby="judul-regis">
   <!-- Left Panel (always visible) -->
   <div class="auth-left">
-    <a class="auth-brand" href="#landing-page">Ruang Tumbuh UMKM</a>
+    <a class="auth-brand" href="#beranda">Ruang Tumbuh UMKM</a>
     <div class="auth-brand-tagline">Daftarkan usaha dan mulai penilaian.</div>
     <p class="auth-brand-desc">Setelah terdaftar, gunakan ID UMKM untuk menilai kondisi organisasi.</p>
     <div class="auth-features">
@@ -110,7 +110,7 @@
   <!-- Right Panel (dynamic form) -->
   <div class="auth-right">
     <div id="auth-form-container"><section class="auth-form-wrap" id="registrasi" aria-labelledby="judul-regis">
-      <h2 id="judul-regis" class="auth-title">Registrasi UMKM</h2>
+      <h2 id="judul-regis" class="auth-title" tabindex="-1">Registrasi UMKM</h2>
       <p class="auth-subtitle">Isi data contoh untuk memperoleh ID yang digunakan pada penilaian.</p>
       <form id="register-form">
         <div class="form-group"><label for="nama_umkm" class="field-label">Nama usaha</label>
@@ -131,8 +131,8 @@
   </div>
 </div>
 
-<div class="assessment"><section class="panel" id="penilaian" aria-labelledby="judul-form">
-      <h2 id="judul-form">Formulir penilaian</h2>
+<div class="assessment" id="assessment-view" data-view=""><section class="panel" id="penilaian" aria-labelledby="judul-form">
+      <h2 id="judul-form" tabindex="-1">Formulir penilaian</h2>
       <form id="score-form">
         <label for="id_umkm">ID UMKM</label>
         <input id="id_umkm" name="id_umkm" placeholder="UMKM008" pattern="UMKM[0-9]{3}" aria-describedby="format-id" required>
@@ -152,4 +152,39 @@
       <p>Nilai tiap faktor dari 1 (sangat rendah) sampai 5 (sangat baik).</p>
       <dl><div><dt>25–30</dt><dd>Sangat sehat</dd></div><div><dt>19–24</dt><dd>Sehat</dd></div><div><dt>13–18</dt><dd>Cukup sehat</dd></div><div><dt>6–12</dt><dd>Kurang sehat</dd></div></dl>
     </aside>
-  </div></main><footer class="landing-footer">Ruang Tumbuh UMKM · Praktikum Desain Interaksi Pengguna</footer></body></html>
+  </div></main><script>
+(() => {
+  const landing = document.getElementById('landing-page');
+  const register = document.getElementById('auth-page');
+  const assessment = document.getElementById('assessment-view');
+  const views = [landing, register, assessment];
+
+  function showView() {
+    const hash = window.location.hash;
+    const view = hash === '#registrasi' ? register :
+      hash === '#penilaian' || hash === '#panduan' ? assessment : landing;
+
+    for (const section of views) section.hidden = section !== view;
+    for (const link of document.querySelectorAll('.landing-nav a')) {
+      const active = link.hash === (hash || '#beranda');
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+
+    const selector = hash === '#fitur' ? '#fitur' : hash === '#panduan' ? '#panduan' : null;
+    if (selector) {
+      document.querySelector(selector).scrollIntoView({ block: 'start' });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    const heading = (selector ? document.querySelector(selector) : view).querySelector('h1,h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  window.addEventListener('hashchange', showView);
+  showView();
+})();
+</script></body></html>

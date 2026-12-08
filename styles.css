@@ -286,3 +286,36 @@ dl div { padding: 10px 0; border-top: 1px solid #e5e7eb; }
 }
 @media (max-width: 400px) { #factors { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Halaman presentasi menggunakan satu area kerja pada satu waktu. */
+html { scroll-behavior: auto; }
+#ruang-tumbuh { padding-top: 64px; min-height: 100svh; }
+.landing-nav { padding-inline: max(28px, calc((100% - 1240px) / 2)); gap: 18px; }
+.landing-nav a[aria-current=page] { font-weight: 800; }
+.landing-hero { margin-top: 0; min-height: min(700px, calc(100svh - 64px)); padding: clamp(48px, 8vw, 100px) 28px; }
+.hero-title { max-width: 960px; font-size: clamp(36px, 5.5vw, 68px); letter-spacing: -.045em; }
+.hero-stats { margin-top: 34px; }
+.landing-features { padding: clamp(38px, 5vw, 70px) 24px; }
+.section-header-center { margin-bottom: 30px; }
+.features-grid { max-width: 1040px; }
+#auth-page.active { min-height: calc(100svh - 64px); }
+.auth-left { width: 37%; padding: clamp(30px, 5vw, 72px); }
+.auth-brand { display: inline-block; }
+.auth-brand-desc { max-width: 320px; }
+.auth-right { padding: clamp(24px, 4vw, 60px); background: #f6f8fa; }
+.auth-form-wrap { max-width: 490px; padding: clamp(20px, 3vw, 40px); border: 1px solid #e1e8ea; border-radius: 18px; background: white; box-shadow: 0 14px 44px #122d4210; }
+.auth-features { margin-top: 58px; }
+.assessment { width: min(1080px, calc(100% - 48px)); margin: clamp(24px, 4.6vw, 62px) auto; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); }
+.assessment .panel { padding: clamp(20px, 3.4vw, 36px); box-shadow: 0 14px 44px #122d4210; }
+.assessment h2 { font-size: clamp(23px, 2.5vw, 32px); letter-spacing: -.035em; line-height: 1.2; }
+.assessment #panduan h2 { font-size: 22px; }
+.assessment #panduan p { color: #495c68; }
+.btn-auth { background: #0f766e; }
+.btn-auth:hover { background: #0d5b55; }
+h1:focus, h2:focus { outline: none; }
+@media (max-width: 720px) {
+  .landing-nav { padding-inline: 14px; }
+  .landing-hero { min-height: auto; }
+  .features-grid, .assessment { grid-template-columns: 1fr; }
+  .assessment { width: calc(100% - 28px); }
+}
