@@ -1,49 +1,144 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruang Tumbuh UMKM | Penilaian Kesehatan Usaha</title>
-<link rel="stylesheet" href="styles.css">
-<script src="config.js" defer></script>
-<script src="app.js" defer></script>
-</head>
-<body>
-<header><nav aria-label="Navigasi utama"><a class="brand" href="#">Ruang Tumbuh <span>UMKM</span></a><div class="nav-links"><a href="#registrasi">Registrasi</a><a href="#penilaian">Penilaian</a></div></nav></header>
-<main>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Tumbuh UMKM – Penilaian Kesehatan Usaha</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="config.js" defer></script><script src="app.js" defer></script></head>
+<body><main><div id="landing-page" class="active">
+  <nav class="landing-nav">
+    <a class="landing-brand" href="#landing-page">Ruang Tumbuh UMKM</a>
+    <div class="landing-nav-links">
+      <a class="landing-nav-link" href="#landing-page">Beranda</a>
+      <a class="landing-nav-link" href="#fitur">Fitur</a>
+      <a class="landing-nav-link" href="#panduan">Panduan skor</a>
+      </div>
+    <div class="landing-nav-btns">
+      <a class="btn-nav-outline" href="#penilaian">Isi penilaian</a>
+      <a class="btn-nav-fill" href="#registrasi">Daftarkan usaha</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
   <section class="landing-hero">
     <div class="hero-content">
-      <h1>Pantau kesehatan usaha</h1>
-      <p>Daftarkan usaha, nilai enam faktor kesehatan, dan lihat prioritas tindak lanjut.</p>
+      <h1 class="hero-title">Bangun Ekosistem UMKM<br>yang <span>Sehat &amp; Terukur</span></h1>
+      <p class="hero-desc">Daftarkan usaha, ukur enam faktor kesehatan organisasi, dan lihat prioritas tindak lanjut dalam satu alur.</p>
+      <div class="hero-btns">
+        <a class="btn-hero-primary" href="#registrasi">Mulai sekarang →</a>
+        <a class="btn-hero-outline" href="#penilaian">Isi penilaian</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Faktor penilaian</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">30</div>
+          <div class="hero-stat-label">Skor maksimum</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Status kesehatan</div>
+        </div>
+        </div>
     </div>
   </section>
-  <div class="workspace">
-    <section class="panel" id="registrasi" aria-labelledby="judul-regis">
-      <h2 id="judul-regis">Registrasi UMKM</h2>
-      <p>Isi data contoh untuk memperoleh ID yang digunakan pada penilaian.</p>
+
+  <!-- Features -->
+  <section class="landing-features" id="fitur">
+    <div class="section-header-center">
+      <h2 class="section-title-lg">Fitur Ruang Tumbuh UMKM</h2>
+      <p class="section-desc">Satu alur untuk mendaftarkan usaha, menilai kondisinya, dan membantu pendamping menentukan tindak lanjut.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div class="feature-title">Registrasi usaha</div>
+        <div class="feature-desc">Dapatkan ID UMKM dari profil singkat yang kamu isi.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <div class="feature-title">Skor kesehatan</div>
+        <div class="feature-desc">Lihat skor total dan status kesehatan setelah menilai enam faktor.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        </div>
+        <div class="feature-title">Pengingat Telegram</div>
+        <div class="feature-desc">Ringkasan dan prioritas tindak lanjut dikirim kepada pendamping melalui Telegram.</div>
+      </div>
+      </div>
+  </section>
+
+  <!-- CTA -->
+  </div>
+
+<div id="auth-page" class="auth-wrapper active">
+  <!-- Left Panel (always visible) -->
+  <div class="auth-left">
+    <a class="auth-brand" href="#landing-page">Ruang Tumbuh UMKM</a>
+    <div class="auth-brand-tagline">Daftarkan usaha dan mulai penilaian.</div>
+    <p class="auth-brand-desc">Setelah terdaftar, gunakan ID UMKM untuk menilai kondisi organisasi.</p>
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-icon">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div>
+          <div class="auth-feature-title">ID UMKM</div>
+          <div class="auth-feature-desc">ID otomatis terisi pada formulir penilaian setelah registrasi berhasil.</div>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+        </div>
+        <div>
+          <div class="auth-feature-title">Ringkasan kesehatan</div>
+          <div class="auth-feature-desc">Nilai enam faktor untuk melihat skor dan kategori kesehatan usaha.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Right Panel (dynamic form) -->
+  <div class="auth-right">
+    <div id="auth-form-container"><section class="auth-form-wrap" id="registrasi" aria-labelledby="judul-regis">
+      <h2 id="judul-regis" class="auth-title">Registrasi UMKM</h2>
+      <p class="auth-subtitle">Isi data contoh untuk memperoleh ID yang digunakan pada penilaian.</p>
       <form id="register-form">
-        <label for="nama_umkm">Nama usaha</label>
-        <input id="nama_umkm" name="nama_umkm" placeholder="Kopi Tumbuh" minlength="2" maxlength="80" required>
-        <label for="kota">Kota</label>
-        <input id="kota" name="kota" placeholder="Purwokerto" minlength="2" maxlength="40" required>
-        <label for="sektor">Sektor</label>
-        <select id="sektor" name="sektor" required>
+        <div class="form-group"><label for="nama_umkm" class="field-label">Nama usaha</label>
+        <div class="field-wrap"><input id="nama_umkm" name="nama_umkm" placeholder="Kopi Tumbuh" minlength="2" maxlength="80" required>
+        </div></div><div class="form-group"><label for="kota" class="field-label">Kota</label>
+        <div class="field-wrap"><input id="kota" name="kota" placeholder="Purwokerto" minlength="2" maxlength="40" required>
+        </div></div><div class="form-group"><label for="sektor" class="field-label">Sektor</label>
+        <div class="field-wrap"><select id="sektor" name="sektor" required>
           <option value="">Pilih sektor</option>
           <option>Kuliner</option><option>Fashion</option><option>Kriya</option><option>Lainnya</option>
         </select>
-        <button type="submit">Daftarkan usaha</button>
+        </div></div><button type="submit" class="btn-auth">Daftarkan usaha</button>
         <p id="register-feedback" role="status"></p>
         <a id="continue-to-score" href="#penilaian" hidden>Lanjut isi penilaian</a>
       </form>
     </section>
-    <section class="panel" id="penilaian" aria-labelledby="judul-form">
+    </div>
+  </div>
+</div>
+
+<div class="assessment"><section class="panel" id="penilaian" aria-labelledby="judul-form">
       <h2 id="judul-form">Formulir penilaian</h2>
       <form id="score-form">
         <label for="id_umkm">ID UMKM</label>
         <input id="id_umkm" name="id_umkm" placeholder="UMKM008" pattern="UMKM[0-9]{3}" aria-describedby="format-id" required>
         <small id="format-id">Gunakan ID anonim dengan format UMKM diikuti tiga angka.</small>
         <fieldset><legend>Skor tiap faktor</legend><div id="factors"></div></fieldset>
-        <button type="submit">Hitung skor kesehatan</button>
+        <button type="submit" class="btn-auth">Hitung skor kesehatan</button>
         <p id="feedback" role="status"></p>
       </form>
     </section>
@@ -57,9 +152,4 @@
       <p>Nilai tiap faktor dari 1 (sangat rendah) sampai 5 (sangat baik).</p>
       <dl><div><dt>25–30</dt><dd>Sangat sehat</dd></div><div><dt>19–24</dt><dd>Sehat</dd></div><div><dt>13–18</dt><dd>Cukup sehat</dd></div><div><dt>6–12</dt><dd>Kurang sehat</dd></div></dl>
     </aside>
-  </div>
-  <p class="reminder-note"><strong>Pengingat Telegram.</strong> Pendamping menerima ringkasan terjadwal dan ID usaha yang perlu ditindaklanjuti.</p>
-</main>
-<footer>Ruang Tumbuh UMKM · Praktikum Desain Interaksi Pengguna</footer>
-</body>
-</html>
+  </div></main><footer class="landing-footer">Ruang Tumbuh UMKM · Praktikum Desain Interaksi Pengguna</footer></body></html>
