@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Tumbuh UMKM | Penilaian Kesehatan Usaha</title>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="Navigasi utama"><a class="brand" href="#">Ruang Tumbuh <span>UMKM</span></a><div class="nav-links"><a href="#registrasi">Registrasi</a><a href="#penilaian">Penilaian</a></div></nav></header>
+<main>
+  <section class="landing-hero">
+    <div class="hero-content">
+      <h1>Pantau kesehatan usaha</h1>
+      <p>Daftarkan usaha, nilai enam faktor kesehatan, dan lihat prioritas tindak lanjut.</p>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel" id="registrasi" aria-labelledby="judul-regis">
+      <h2 id="judul-regis">Registrasi UMKM</h2>
+      <p>Isi data contoh untuk memperoleh ID yang digunakan pada penilaian.</p>
+      <form id="register-form">
+        <label for="nama_umkm">Nama usaha</label>
+        <input id="nama_umkm" name="nama_umkm" placeholder="Kopi Tumbuh" minlength="2" maxlength="80" required>
+        <label for="kota">Kota</label>
+        <input id="kota" name="kota" placeholder="Purwokerto" minlength="2" maxlength="40" required>
+        <label for="sektor">Sektor</label>
+        <select id="sektor" name="sektor" required>
+          <option value="">Pilih sektor</option>
+          <option>Kuliner</option><option>Fashion</option><option>Kriya</option><option>Lainnya</option>
+        </select>
+        <button type="submit">Daftarkan usaha</button>
+        <p id="register-feedback" role="status"></p>
+        <a id="continue-to-score" href="#penilaian" hidden>Lanjut isi penilaian</a>
+      </form>
+    </section>
+    <section class="panel" id="penilaian" aria-labelledby="judul-form">
+      <h2 id="judul-form">Formulir penilaian</h2>
+      <form id="score-form">
+        <label for="id_umkm">ID UMKM</label>
+        <input id="id_umkm" name="id_umkm" placeholder="UMKM008" pattern="UMKM[0-9]{3}" aria-describedby="format-id" required>
+        <small id="format-id">Gunakan ID anonim dengan format UMKM diikuti tiga angka.</small>
+        <fieldset><legend>Skor tiap faktor</legend><div id="factors"></div></fieldset>
+        <button type="submit">Hitung skor kesehatan</button>
+        <p id="feedback" role="status"></p>
+      </form>
+    </section>
+    <aside id="panduan" class="panel">
+      <div id="result" aria-live="polite" hidden>
+        <h2>Hasil penilaian</h2>
+        <p class="score"><span id="score"></span><small> / 30</small></p>
+        <p><strong id="status"></strong><br><span id="label"></span></p>
+      </div>
+      <h2>Panduan skor</h2>
+      <p>Nilai tiap faktor dari 1 (sangat rendah) sampai 5 (sangat baik).</p>
+      <dl><div><dt>25–30</dt><dd>Sangat sehat</dd></div><div><dt>19–24</dt><dd>Sehat</dd></div><div><dt>13–18</dt><dd>Cukup sehat</dd></div><div><dt>6–12</dt><dd>Kurang sehat</dd></div></dl>
+    </aside>
+  </div>
+  <p class="reminder-note"><strong>Pengingat Telegram.</strong> Pendamping menerima ringkasan terjadwal dan ID usaha yang perlu ditindaklanjuti.</p>
+</main>
+<footer>Ruang Tumbuh UMKM · Praktikum Desain Interaksi Pengguna</footer>
+</body>
+</html>
